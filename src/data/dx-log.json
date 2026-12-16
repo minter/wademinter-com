@@ -808,7 +808,7 @@
   {
     "frequency_khz": 9350,
     "band": "SW",
-    "call_sign": "WWCR",
+    "call_sign": "WWCR-2",
     "name": "World Wide Christian Radio",
     "city": "Nashville, TN",
     "format": "Christian talk",
@@ -830,5 +830,18 @@
     "miles": 435,
     "wikipedia": "https://en.wikipedia.org/wiki/WTWW",
     "identified_by": "On-air “WTWW, Lebanon, Tennessee” ID"
+  },
+  {
+    "frequency_khz": 12160,
+    "band": "SW",
+    "call_sign": "WWCR-4",
+    "name": "World Wide Christian Radio",
+    "city": "Nashville, TN",
+    "format": "Christian talk",
+    "power": "100 kW",
+    "first_heard": "2026-12-16",
+    "miles": 462,
+    "wikipedia": "https://en.wikipedia.org/wiki/WWCR",
+    "identified_by": "Focus on the Family matched to WWCR’s transmitter 4 schedule; Nashville ID"
   }
 ]
