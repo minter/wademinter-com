@@ -237,20 +237,22 @@ const formatDate = (iso: string) =>
     }
   }
 
+  /* The SW badge sits under the frequency so long MHz values never push it into the station column */
   .dx-freq {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.25rem;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
   .dx-badge {
-    display: inline-block;
-    margin-left: 0.35rem;
     padding: 0 0.35rem;
     border-radius: 0.25rem;
     font-size: 0.7rem;
     font-weight: 700;
-    vertical-align: middle;
     color: var(--color-hero-text);
     background: var(--color-hero-bg);
   }
