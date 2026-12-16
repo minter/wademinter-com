@@ -843,5 +843,18 @@
     "miles": 462,
     "wikipedia": "https://en.wikipedia.org/wiki/WWCR",
     "identified_by": "Focus on the Family matched to WWCR’s transmitter 4 schedule; Nashville ID"
+  },
+  {
+    "frequency_khz": 13845,
+    "band": "SW",
+    "call_sign": "WWCR-3",
+    "name": "World Wide Christian Radio",
+    "city": "Nashville, TN",
+    "format": "Christian talk",
+    "power": "100 kW",
+    "first_heard": "2026-12-16",
+    "miles": 462,
+    "wikipedia": "https://en.wikipedia.org/wiki/WWCR",
+    "identified_by": "Matched to the WWCR-3 live stream"
   }
 ]

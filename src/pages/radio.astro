@@ -21,7 +21,8 @@ const stats = [
 ]
 
 const formatFrequency = (s: (typeof log)[number]) =>
-  s.band === 'SW' ? `${(s.frequency_khz / 1000).toFixed(2)} MHz` : `${s.frequency_khz} kHz`
+  // Shortwave shows kHz precision (13.845 MHz) but drops a trailing zero (9.35, not 9.350)
+  s.band === 'SW' ? `${(s.frequency_khz / 1000).toFixed(3).replace(/0$/, '')} MHz` : `${s.frequency_khz} kHz`
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
@@ -219,7 +220,7 @@ const formatDate = (iso: string) =>
     .dx-head,
     .dx-row {
       display: grid;
-      grid-template-columns: 5.5rem minmax(0, 1.6fr) minmax(0, 1.1fr) minmax(0, 1.2fr) 6.5rem;
+      grid-template-columns: 6.25rem minmax(0, 1.6fr) minmax(0, 1.1fr) minmax(0, 1.2fr) 6.5rem;
       gap: 1rem;
     }
 
