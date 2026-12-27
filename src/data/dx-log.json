@@ -260,6 +260,19 @@
     "identified_by": "News at 810 after dark"
   },
   {
+    "frequency_khz": 820,
+    "band": "AM",
+    "call_sign": "WVSG",
+    "name": "St. Gabriel Catholic Radio",
+    "city": "Columbus, OH",
+    "format": "Catholic talk",
+    "power": "6.5 kW day / 790 W night",
+    "first_heard": "2026-12-27",
+    "miles": 368,
+    "wikipedia": "https://en.wikipedia.org/wiki/WVSG_(AM)",
+    "identified_by": "Catholic discussion about prayer as a dialogue; matched to the live stream"
+  },
+  {
     "frequency_khz": 830,
     "band": "AM",
     "call_sign": "WTRU",
