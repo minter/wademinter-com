@@ -442,6 +442,19 @@
     "identified_by": "Station ID"
   },
   {
+    "frequency_khz": 1030,
+    "band": "AM",
+    "call_sign": "WDRU",
+    "name": "AM 1030 The Truth",
+    "city": "Creedmoor, NC",
+    "format": "Christian talk",
+    "power": "50 kW, daytime only",
+    "first_heard": "2026-12-27",
+    "miles": 15,
+    "wikipedia": "https://en.wikipedia.org/wiki/WDRU",
+    "identified_by": "Matched to the live stream"
+  },
+  {
     "frequency_khz": 1040,
     "band": "AM",
     "call_sign": "WHO",
