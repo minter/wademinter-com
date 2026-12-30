@@ -884,6 +884,19 @@
     "identified_by": "On-air “WTWW, Lebanon, Tennessee” ID"
   },
   {
+    "frequency_khz": 11610,
+    "band": "SW",
+    "call_sign": "MWV",
+    "name": "Madagascar World Voice – The Light of Life",
+    "city": "Mahajanga, Madagascar",
+    "format": "Mandarin Christian programming",
+    "power": "100 kW",
+    "first_heard": "2026-12-30",
+    "miles": 8790,
+    "wikipedia": "https://en.wikipedia.org/wiki/Madagascar_World_Voice",
+    "identified_by": "Faint program audio matched to 11610 kHz on Tecsun PL-330; Mandarin speech and 2100–2200 UTC B26 schedule match. First African reception on Philco."
+  },
+  {
     "frequency_khz": 12160,
     "band": "SW",
     "call_sign": "WWCR-4",
