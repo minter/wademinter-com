@@ -793,6 +793,19 @@
     "identified_by": "Family Radio programming"
   },
   {
+    "frequency_khz": 1580,
+    "band": "AM",
+    "call_sign": "WJFK",
+    "name": "The Bet Washington",
+    "city": "Morningside, MD",
+    "format": "Sports talk / betting",
+    "power": "50 kW day / 270 W night",
+    "first_heard": "2026-12-30",
+    "miles": 220,
+    "wikipedia": "https://en.wikipedia.org/wiki/WJFK_(AM)",
+    "identified_by": "Heard WJFK call letters on air; strong signal"
+  },
+  {
     "frequency_khz": 1590,
     "band": "AM",
     "call_sign": "WCSL",
