@@ -9,15 +9,25 @@ const { Content } = await render(project)
 
 const log = [...stations].sort((a, b) => a.frequency_khz - b.frequency_khz)
 const regions = new Set(log.map(s => s.city.split(', ')[1]))
-const maxMiles = Math.max(...log.map(s => s.miles))
-const farthest = [...new Set(log.filter(s => s.miles === maxMiles).map(s => s.city))].join(' & ')
 const over500 = log.filter(s => s.miles >= 500).length
+
+const distanceRecord = (band: 'AM' | 'SW', label: 'MW' | 'SW') => {
+  const bandLog = log.filter(s => s.band === band)
+  if (bandLog.length === 0) {
+    return { value: '—', label: `farthest ${label} (no stations logged)` }
+  }
+  const maxMiles = Math.max(...bandLog.map(s => s.miles))
+  const farthest = [...new Set(bandLog.filter(s => s.miles === maxMiles)
+    .map(s => `${s.call_sign} — ${s.city}`))].join(' & ')
+  return { value: `${maxMiles.toLocaleString('en-US')} mi`, label: `farthest ${label} (${farthest})` }
+}
 
 const stats = [
   { value: log.length, label: 'stations logged' },
-  { value: regions.size, label: 'states, provinces & DC' },
-  { value: `${maxMiles} mi`, label: `farthest (${farthest})` },
+  { value: regions.size, label: 'states, provinces, DC & countries' },
   { value: over500, label: 'stations 500+ miles away' },
+  distanceRecord('AM', 'MW'),
+  distanceRecord('SW', 'SW'),
 ]
 
 const formatFrequency = (s: (typeof log)[number]) =>
@@ -137,9 +147,22 @@ const formatDate = (iso: string) =>
     margin: 2rem 0;
   }
 
+  /* Three summary cards followed by two equally wide band records. */
+  .dx-stat:nth-child(3) {
+    grid-column: span 2;
+  }
+
   @media (min-width: 640px) {
     .dx-stats {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .dx-stat {
+      grid-column: span 2;
+    }
+
+    .dx-stat:nth-child(n + 4) {
+      grid-column: span 3;
     }
   }
 
