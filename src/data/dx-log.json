@@ -806,6 +806,19 @@
     "identified_by": "NASCAR race from Charlotte on PRN"
   },
   {
+    "frequency_khz": 1590,
+    "band": "AM",
+    "call_sign": "WHPY",
+    "name": "Happy Christian Radio",
+    "city": "Clayton, NC",
+    "format": "Traditional gospel & Christian programming",
+    "power": "5 kW day / 25 W night",
+    "first_heard": "2026-12-30",
+    "miles": 22,
+    "wikipedia": "https://en.wikipedia.org/wiki/WHPY_(AM)",
+    "identified_by": "Music matched to the live stream"
+  },
+  {
     "frequency_khz": 1600,
     "band": "AM",
     "call_sign": "WIDU",
