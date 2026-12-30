@@ -871,6 +871,19 @@
     "identified_by": "Matched to the WWCR-2 stream"
   },
   {
+    "frequency_khz": 9690,
+    "band": "SW",
+    "call_sign": "REE",
+    "name": "Radio Exterior de España",
+    "city": "Noblejas, Spain",
+    "format": "Spanish international programming",
+    "power": "200 kW",
+    "first_heard": "2026-12-30",
+    "miles": 3950,
+    "wikipedia": "https://en.wikipedia.org/wiki/Radio_Exterior_de_Espa%C3%B1a",
+    "identified_by": "Matched to the official RTVE livestream; first European reception on Philco."
+  },
+  {
     "frequency_khz": 9930,
     "band": "SW",
     "call_sign": "WTWW",
