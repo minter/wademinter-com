@@ -12,6 +12,7 @@ jobs:
   check-links:
     name: Check Links
     runs-on: ubuntu-latest
+    timeout-minutes: 20
 
     steps:
       - uses: actions/checkout@v7
@@ -27,5 +28,14 @@ jobs:
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
-          args: --no-progress ./dist
-          fail: false
+          # 403 and 429 mean the site is up but refuses automated checks.
+          # Excluded: at:// identifiers, the 404 page's own canonical URL, and Instagram (always rate-limits).
+          args: >-
+            --no-progress
+            --root-dir "${{ github.workspace }}/dist"
+            --accept "200..=299,403,429"
+            --exclude "^at://"
+            --exclude "^https://wademinter\\.com/404/"
+            --exclude "^https://(www\\.)?instagram\\.com/"
+            ./dist
+          fail: true
