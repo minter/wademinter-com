@@ -232,7 +232,7 @@ import PageLayout from '../layouts/PageLayout.astro'
 - `src/data/tecsun-amateur-log.json`: identified amateur-radio receptions, displayed at `/radio/tecsun#amateur-log`.
 - `src/data/tecsun-utility-log.json`: identified utility receptions, displayed at `/radio/tecsun#utility-log`.
 
-Both broadcast files use the same entry shape and the shared `DxLog.astro` component. Store frequencies in kHz, using `AM` for mediumwave, `SW` for shortwave, `LW` for longwave, and `FM` for FM. Use the actual first-heard date for each receiver (YYYY-MM-DD) and record how the reception was identified in `identified_by`. Record distances in miles from Wake Forest to the station or transmitter location. The `wikipedia` link is optional.
+Both broadcast files use the same entry shape and the shared `DxLog.astro` component. Store frequencies in kHz, using `AM` for mediumwave, `SW` for shortwave, `LW` for longwave, and `FM` for FM. Use the actual first-heard date for each receiver (YYYY-MM-DD) and record how the reception was identified in `identified_by`. Keep that to one short phrase a casual visitor would enjoy, such as "Matched to the live stream" or "Station ID during Cleveland baseball"; signal readings, antennas and approximate times belong in the listening workbook. Record distances in miles from Wake Forest to the station or transmitter location. The `wikipedia` link is optional.
 
 A station can appear in both files when it was actually heard on both radios. Do not duplicate entries just because a receiver could theoretically receive them. Distance records are calculated separately for each receiver and each band (LW and FM cards appear when there are entries for those bands).
 

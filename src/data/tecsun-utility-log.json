@@ -11,6 +11,6 @@
     "signal_dbuv": 40,
     "snr_db": 12,
     "antenna": "Built-in telescoping whip",
-    "identified_by": "Male UTC time announcement identifies WWV rather than WWVH. Approximate time of report."
+    "identified_by": "Male voice announcing UTC time (sister station WWVH uses a female voice)"
   }
 ]
