@@ -27,7 +27,7 @@ Since 2015, I've been the Public Address Announcer for the NHL's Carolina Hurric
 
 On February 14, 2016, I entered the record books as the first person to announce their own first NHL goal.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/aoKOmg7SHSY" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/aoKOmg7SHSY" title="Wade Minter scoring a goal and making SportsCenter" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 If you were to pick one person from Kenbridge, Virginia, who would make SportsCenter for their hockey achievements, I would probably not be in the mix. But there I was, off of a pass from Hurricanes legend Glen Wesley, living out the dream.
 

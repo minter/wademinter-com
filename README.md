@@ -52,6 +52,8 @@ npm install        # Install dependencies
 npm run dev        # Start dev server at localhost:4321
 npm run build      # Build production site to ./dist/
 npm run preview    # Preview production build locally
+npm test           # Run the tests
+npm run check      # Check types
 ```
 
 ## Adding Content
@@ -238,7 +240,7 @@ The Tecsun public log includes high-confidence identifications from the listenin
 
 Give each frequency its own entry, even when the station is already logged elsewhere on the dial. The page counts distinct stations and distinct frequencies separately, and adds an "Also heard on" line to each entry whose station has other frequencies in the same log. Entries are matched by `call_sign`, ignoring a transmitter number such as the `-2` in `WWCR-2`, so spell a station's call sign the same way every time.
 
-Run `node --test tests/*.test.ts` to check the contact functions and the shared count, cross-reference, record and frequency calculations.
+Run `npm test` to check the contact functions and the shared count, cross-reference, record and frequency calculations.
 
 ### Images
 
@@ -341,7 +343,7 @@ The site deploys automatically to GitHub Pages when changes are pushed to `main`
 3. **Sync ATProto** — syncs blog posts to the ATProto network (requires `ATPROTO_APP_PASSWORD` secret)
 
 Pull requests run:
-- **Build check** (`verify.yml`)
+- **Tests, type check and build** (`verify.yml`)
 - **Lighthouse audit** (`lighthouse.yml`) — errors if accessibility or SEO scores drop below 0.9
 
 A weekly **link checker** (`link-checker.yml`) scans for broken links every Monday and fails when it finds one.
@@ -354,3 +356,5 @@ A weekly **link checker** (`link-checker.yml`) scans for broken links every Mond
 |--------|-------|---------|
 | `ATPROTO_APP_PASSWORD` | GitHub Actions | ATProto post sync after deploy |
 | `MAILGUN_API_KEY` | DO Functions `.env` | Contact form email delivery |
+| `TURNSTILE_SECRET_KEY` | DO Functions `.env` | Spam check for the wademinter.com form |
+| `TURNSTILE_SECRET_KEY_WATCHPARTY` | DO Functions `.env` | Spam check for the watchparty.app form |

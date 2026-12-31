@@ -1,6 +1,13 @@
-# Contact Form — DigitalOcean Function
+# Contact Forms — DigitalOcean Functions
 
-Serverless function that handles the contact form on wademinter.com. Receives form submissions and sends email via Mailgun.
+Two serverless functions that receive form submissions and send them by email through Mailgun:
+
+| Function | Form | Redirects to |
+|----------|------|--------------|
+| `site/contact` | https://wademinter.com/contact | https://wademinter.com/thanks |
+| `site/watchparty-contact` | https://watchparty.app/#contact | https://watchparty.app/thanks |
+
+Merging to `main` does **not** deploy these. Deploy them by hand after any change in this directory.
 
 ## Setup
 
@@ -9,43 +16,46 @@ Serverless function that handles the contact form on wademinter.com. Receives fo
 ```sh
 brew install doctl
 doctl auth init
+doctl serverless install   # or `doctl serverless upgrade` if it asks for one
 ```
 
-### 2. Connect to your Functions namespace
+### 2. Set the secrets
+
+Create `functions/.env` (gitignored). `project.yml` substitutes these at deploy time, so all three must be set:
 
 ```sh
-doctl serverless connect
+MAILGUN_API_KEY=...
+TURNSTILE_SECRET_KEY=...              # Cloudflare Turnstile, wademinter.com widget
+TURNSTILE_SECRET_KEY_WATCHPARTY=...   # Cloudflare Turnstile, watchparty.app widget
 ```
 
-### 3. Set your Mailgun API key
+### 3. Connect to the namespace
 
-Create a `.env` file in the `functions/` directory (this file is gitignored):
+Connecting needs an access key. The secret is shown once, so copy it before running the second command:
 
 ```sh
-echo "MAILGUN_API_KEY=your-mailgun-api-key" > functions/.env
+doctl serverless key create --name "deploy" --expiration 1d --namespace fn-9c0cb262-5a87-4b3f-affc-e4f730ee927b
+doctl serverless connect fn-9c0cb262-5a87-4b3f-affc-e4f730ee927b --access-key "$(pbpaste)"
+doctl serverless status   # should show function.wademinter.com
 ```
 
-### 4. Deploy
+## Deploy
 
 ```sh
 cd functions
 doctl serverless deploy .
+doctl serverless functions list   # both should show a new version
 ```
 
-The `project.yml` references `${MAILGUN_API_KEY}` which DO substitutes from the `.env` file at deploy time.
-
-### 5. Verify deployment
-
-```sh
-doctl serverless functions get site/contact --url
-```
-
-The function is mapped to `https://function.wademinter.com/site/contact` via the namespace `fn-9c0cb262-5a87-4b3f-affc-e4f730ee927b` (NYC1).
+Then send a test message through each form.
 
 ## How it works
 
-1. Form POSTs name, email, message, and a honeypot field (`_gotcha`)
-2. If the honeypot is filled, silently redirects (bot caught)
-3. Validates that name, email, and message are present
-4. Sends email via Mailgun with Reply-To set to the submitter's address
-5. Redirects to /thanks on success
+1. The form POSTs name, email, message, a honeypot field (`_gotcha`) and a Turnstile token
+2. If the honeypot is filled, redirects to the thanks page without sending (bot caught)
+3. If the Turnstile token is missing or rejected, returns a 403 page saying the message was not sent
+4. Validates that name, email, and message are present
+5. Sends email via Mailgun with Reply-To set to the submitter's address
+6. Redirects to the thanks page on success
+
+`npm test` in the repository root covers both functions.

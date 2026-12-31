@@ -69,11 +69,8 @@ const formatPostDate = (date: Date) =>
 
   {post.data.bskyPostUri && (
     <section class="max-w-3xl mx-auto px-6 pb-12">
-      <h2 class="text-2xl font-bold mb-6">Comments</h2>
-      <Comments
-        bskyPostUri={post.data.bskyPostUri}
-        canonicalUrl={Astro.url.href}
-      />
+      {/* No canonicalUrl: it triggers a Bluesky search for mentions, which needs a login and always fails. */}
+      <Comments bskyPostUri={post.data.bskyPostUri} />
     </section>
   )}
 </BaseLayout>

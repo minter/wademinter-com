@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro check",
+    "test": "node --test tests/*.test.ts",
     "apple-music:test": "node scripts/test-apple-music.mjs",
     "apple-music:user-token": "node scripts/apple-music-user-token.mjs",
     "playlist:post": "node scripts/create-playlist-post.mjs",
@@ -34,7 +36,9 @@
     }
   },
   "devDependencies": {
-    "tsx": "^4.23.16"
+    "@astrojs/check": "^0.9.12",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
   },
   "allowScripts": {
     "esbuild@0.28.1": true,
