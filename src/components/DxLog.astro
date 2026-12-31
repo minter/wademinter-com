@@ -239,13 +239,18 @@ const formatDate = (iso: string) =>
 
   .dx-call {
     font-weight: 700;
+  }
+
+  /* Only actual anchors get link styling; an unlinked call sign inherits text color. */
+  a.dx-call {
     color: var(--color-accent);
     text-decoration: underline;
     text-decoration-color: transparent;
     transition: text-decoration-color 0.2s;
   }
 
-  .dx-call:hover {
+  a.dx-call:hover,
+  a.dx-call:focus-visible {
     text-decoration-color: var(--color-accent);
   }
 

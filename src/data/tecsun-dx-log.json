@@ -22,7 +22,8 @@
     "power": "4.5 kW night",
     "first_heard": "2026-12-29",
     "miles": 370,
-    "identified_by": "Christian religious talk; matched to station livestream. Licensed nighttime power 4,500 W. Approximate time of report. (UTC: 05:33; Signal/SNR: 38/22 dBµ/dB; Antenna: Internal ferrite rod.)"
+    "identified_by": "Christian religious talk; matched to station livestream. Licensed nighttime power 4,500 W. Approximate time of report. (UTC: 05:33; Signal/SNR: 38/22 dBµ/dB; Antenna: Internal ferrite rod.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/WDWD"
   },
   {
     "frequency_khz": 650,
@@ -151,7 +152,8 @@
     "power": "7 kW day / 1 W night",
     "first_heard": "2026-12-28",
     "miles": 48,
-    "identified_by": "Southern gospel music; positively matched WCKB live internet stream. Approx. 15:10 ET (20:10 UTC). Licensed power 7,000 W day / 1 W night. (UTC: 20:10; Signal/SNR: 25/5 dBµ/dB; Antenna: Internal ferrite rod.)"
+    "identified_by": "Southern gospel music; positively matched WCKB live internet stream. Approx. 15:10 ET (20:10 UTC). Licensed power 7,000 W day / 1 W night. (UTC: 20:10; Signal/SNR: 25/5 dBµ/dB; Antenna: Internal ferrite rod.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/WCKB"
   },
   {
     "frequency_khz": 810,
@@ -189,7 +191,8 @@
     "power": "500 W night",
     "first_heard": "2026-12-29",
     "miles": 155,
-    "identified_by": "Christian talk; confirmed against station livestream. Licensed nighttime power 500 W. Approximate time of report. (UTC: 05:45; Signal/SNR: 41/21 dBµ/dB; Antenna: Internal ferrite rod.)"
+    "identified_by": "Christian talk; confirmed against station livestream. Licensed nighttime power 500 W. Approximate time of report. (UTC: 05:45; Signal/SNR: 41/21 dBµ/dB; Antenna: Internal ferrite rod.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/WCRU"
   },
   {
     "frequency_khz": 1020,
@@ -357,7 +360,8 @@
     "power": "5 kW day / 30 W night",
     "first_heard": "2026-12-27",
     "miles": 225,
-    "identified_by": "Oldies music; heard a song with “Southern Belle” as a possible clue. Positively matched WTZQ live internet stream. Licensed power 5,000 W day / 30 W night; actual transmitter power and exact reception time not recorded."
+    "identified_by": "Oldies music; heard a song with “Southern Belle” as a possible clue. Positively matched WTZQ live internet stream. Licensed power 5,000 W day / 30 W night; actual transmitter power and exact reception time not recorded.",
+    "wikipedia": "https://en.wikipedia.org/wiki/WTZQ"
   },
   {
     "frequency_khz": 1680,
@@ -369,7 +373,8 @@
     "power": "1 kW night",
     "first_heard": "2026-12-29",
     "miles": 545,
-    "identified_by": "Gospel music; confirmed against station livestream. Licensed nighttime power 1 kW. First expanded-band AM reception. Approximate time of report. (UTC: 06:04; Signal/SNR: 23/8 dBµ/dB; Antenna: Internal ferrite rod.)"
+    "identified_by": "Gospel music; confirmed against station livestream. Licensed nighttime power 1 kW. First expanded-band AM reception. Approximate time of report. (UTC: 06:04; Signal/SNR: 23/8 dBµ/dB; Antenna: Internal ferrite rod.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/WOKB_(AM)"
   },
   {
     "frequency_khz": 1690,
@@ -407,7 +412,8 @@
     "power": "—",
     "first_heard": "2026-12-29",
     "miles": 950,
-    "identified_by": "Faint Spanish speech despite 42/17 reading; positively matched livestream. Low modulation reported by other listeners. Approximate time of report. (UTC: 04:34; Signal/SNR: 42/17 dBµ/dB; Antenna: Built-in telescoping whip.)"
+    "identified_by": "Faint Spanish speech despite 42/17 reading; positively matched livestream. Low modulation reported by other listeners. Approximate time of report. (UTC: 04:34; Signal/SNR: 42/17 dBµ/dB; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/Radio_Rebelde"
   },
   {
     "frequency_khz": 5050,
@@ -419,7 +425,8 @@
     "power": "—",
     "first_heard": "2026-12-30",
     "miles": 630,
-    "identified_by": "Indoors, heavy static. Partial ID sounded like \"WLI Legends\". Music matched WRMI Legends livestream. Signal and SNR approximate. (UTC: 03:31; Signal/SNR: 49/20 dBµ/dB; Antenna: Built-in telescoping whip.)"
+    "identified_by": "Indoors, heavy static. Partial ID sounded like \"WLI Legends\". Music matched WRMI Legends livestream. Signal and SNR approximate. (UTC: 03:31; Signal/SNR: 49/20 dBµ/dB; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/WRMI"
   },
   {
     "frequency_khz": 5850,
@@ -431,7 +438,8 @@
     "power": "—",
     "first_heard": "2026-12-29",
     "miles": 630,
-    "identified_by": "English religious talk; heard Ancient Word Radio, Port St. Lucie, FL. Likely Truth to Ponder (Bob Biermann), whose schedule lists 04:00 UTC on 5850 kHz. Time approximate. (UTC: 04:38; Signal/SNR: 43/15 dBµ/dB; Antenna: Built-in telescoping whip.)"
+    "identified_by": "English religious talk; heard Ancient Word Radio, Port St. Lucie, FL. Likely Truth to Ponder (Bob Biermann), whose schedule lists 04:00 UTC on 5850 kHz. Time approximate. (UTC: 04:38; Signal/SNR: 43/15 dBµ/dB; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/WRMI"
   },
   {
     "frequency_khz": 5920,
@@ -469,7 +477,8 @@
     "power": "—",
     "first_heard": "2026-12-30",
     "miles": 630,
-    "identified_by": "Clear indoors around 0335 UTC. Christmas and religion. On return near 0359 UTC, heard Truth2Ponder.com and Ancient Word Radio at close of Truth to Ponder. WRMI schedule matches. No call letters heard yet. (UTC: 03:35; Signal/SNR: 43/20 dBµ/dB; Antenna: Built-in telescoping whip.)"
+    "identified_by": "Clear indoors around 0335 UTC. Christmas and religion. On return near 0359 UTC, heard Truth2Ponder.com and Ancient Word Radio at close of Truth to Ponder. WRMI schedule matches. No call letters heard yet. (UTC: 03:35; Signal/SNR: 43/20 dBµ/dB; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/WRMI"
   },
   {
     "frequency_khz": 5980,
@@ -481,7 +490,8 @@
     "power": "—",
     "first_heard": "2026-12-27",
     "miles": 5650,
-    "identified_by": "Very clear outdoors. Turkish-language service; music matches 6120 kHz and TRT TSR live stream on LiveOnline FM. Approximate shared listening window. (UTC: 20:42–20:53; Signal/SNR: 46/25 dBµ/dB; Antenna: Built-in telescoping whip.)"
+    "identified_by": "Very clear outdoors. Turkish-language service; music matches 6120 kHz and TRT TSR live stream on LiveOnline FM. Approximate shared listening window. (UTC: 20:42–20:53; Signal/SNR: 46/25 dBµ/dB; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/Voice_of_Turkey"
   },
   {
     "frequency_khz": 6030,
@@ -493,7 +503,8 @@
     "power": "—",
     "first_heard": "2026-12-29",
     "miles": 85,
-    "identified_by": "Parallel audio matched 6060 kHz. Both are scheduled Radio Martí transmissions at this time; no direct station ID or livestream match. Approximate time of report. (UTC: 05:27; Antenna: Built-in telescoping whip.) Audio again matched 6060 kHz on December 30 near 03:39 UTC."
+    "identified_by": "Parallel audio matched 6060 kHz. Both are scheduled Radio Martí transmissions at this time; no direct station ID or livestream match. Approximate time of report. (UTC: 05:27; Antenna: Built-in telescoping whip.) Audio again matched 6060 kHz on December 30 near 03:39 UTC.",
+    "wikipedia": "https://en.wikipedia.org/wiki/Radio_y_Televisi%C3%B3n_Mart%C3%AD"
   },
   {
     "frequency_khz": 6060,
@@ -505,7 +516,8 @@
     "power": "—",
     "first_heard": "2026-12-29",
     "miles": 85,
-    "identified_by": "Earlier faint speech; parallel audio matched 6030 kHz after midnight. Both are scheduled Radio Martí transmissions at this time; no direct ID or livestream match. Approximate time of report. (UTC: 05:27; Antenna: Built-in telescoping whip.) Audio again matched 6030 kHz on December 30 near 03:39 UTC."
+    "identified_by": "Earlier faint speech; parallel audio matched 6030 kHz after midnight. Both are scheduled Radio Martí transmissions at this time; no direct ID or livestream match. Approximate time of report. (UTC: 05:27; Antenna: Built-in telescoping whip.) Audio again matched 6030 kHz on December 30 near 03:39 UTC.",
+    "wikipedia": "https://en.wikipedia.org/wiki/Radio_y_Televisi%C3%B3n_Mart%C3%AD"
   },
   {
     "frequency_khz": 6120,
@@ -517,7 +529,8 @@
     "power": "—",
     "first_heard": "2026-12-27",
     "miles": 5650,
-    "identified_by": "Faint outdoors. Same music as 5980 kHz and TRT TSR live stream on LiveOnline FM. Approximate shared listening window. (UTC: 20:42–20:53; Signal/SNR: 19/1 dBµ/dB; Antenna: Built-in telescoping whip.)"
+    "identified_by": "Faint outdoors. Same music as 5980 kHz and TRT TSR live stream on LiveOnline FM. Approximate shared listening window. (UTC: 20:42–20:53; Signal/SNR: 19/1 dBµ/dB; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/Voice_of_Turkey"
   },
   {
     "frequency_khz": 6125,
@@ -529,7 +542,8 @@
     "power": "—",
     "first_heard": "2026-12-30",
     "miles": 5650,
-    "identified_by": "English talk around 0443 UTC during second ETM+ sweep. TRT English scheduled 0400–0500 UTC. Listener confirmed audio matched the TRT VOT World livestream. (UTC: 04:43; Signal/SNR: 48/12 dBµ/dB.)"
+    "identified_by": "English talk around 0443 UTC during second ETM+ sweep. TRT English scheduled 0400–0500 UTC. Listener confirmed audio matched the TRT VOT World livestream. (UTC: 04:43; Signal/SNR: 48/12 dBµ/dB.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/Voice_of_Turkey"
   },
   {
     "frequency_khz": 6145,
@@ -541,7 +555,8 @@
     "power": "—",
     "first_heard": "2026-12-29",
     "miles": 5200,
-    "identified_by": "Indoor reception; music heard; Romanian service, Radio România Actualități relay. Positively matched livestream. Approximate time of report. (UTC: 05:29; Signal/SNR: 38/12 dBµ/dB; Antenna: Built-in telescoping whip.)"
+    "identified_by": "Indoor reception; music heard; Romanian service, Radio România Actualități relay. Positively matched livestream. Approximate time of report. (UTC: 05:29; Signal/SNR: 38/12 dBµ/dB; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/Radio_Romania_International"
   },
   {
     "frequency_khz": 7355,
@@ -553,7 +568,8 @@
     "power": "—",
     "first_heard": "2026-12-30",
     "miles": 85,
-    "identified_by": "Faint indoors around 0341 UTC. Listener confirmed audio matched Radio Marti on both 6030 and 6060 kHz. (UTC: 03:41; Antenna: Built-in telescoping whip.)"
+    "identified_by": "Faint indoors around 0341 UTC. Listener confirmed audio matched Radio Marti on both 6030 and 6060 kHz. (UTC: 03:41; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/Radio_y_Televisi%C3%B3n_Mart%C3%AD"
   },
   {
     "frequency_khz": 7380,
@@ -565,7 +581,8 @@
     "power": "—",
     "first_heard": "2026-12-30",
     "miles": 5200,
-    "identified_by": "Indoors around 0342 UTC. Spanish (\"mi casa\", \"todo\", \"tiene\"). RRI livestream matched. Signal and SNR approximate. (UTC: 03:42; Signal/SNR: 42/12 dBµ/dB; Antenna: Built-in telescoping whip.)"
+    "identified_by": "Indoors around 0342 UTC. Spanish (\"mi casa\", \"todo\", \"tiene\"). RRI livestream matched. Signal and SNR approximate. (UTC: 03:42; Signal/SNR: 42/12 dBµ/dB; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/Radio_Romania_International"
   },
   {
     "frequency_khz": 7435,
@@ -577,7 +594,8 @@
     "power": "—",
     "first_heard": "2026-12-30",
     "miles": 85,
-    "identified_by": "Around 0447 UTC. Listener confirmed that audio matched Radio Martí on 7355 kHz during the second ETM+ sweep. (UTC: 04:47.)"
+    "identified_by": "Around 0447 UTC. Listener confirmed that audio matched Radio Martí on 7355 kHz during the second ETM+ sweep. (UTC: 04:47.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/Radio_y_Televisi%C3%B3n_Mart%C3%AD"
   },
   {
     "frequency_khz": 9395,
@@ -589,7 +607,8 @@
     "power": "—",
     "first_heard": "2026-12-27",
     "miles": 630,
-    "identified_by": "Clear outdoors. Polish Radio External Service (Poland) via World Radio Network (WRN), relayed by WRMI (USA). Discussion of religion in Poland; Polish names. Heard Polish Radio External Service, World Radio Network, wrn.org and WRMI call letters. Approximate intermittent reception window. (UTC: 19:31–20:00; Antenna: Built-in telescoping whip.)"
+    "identified_by": "Clear outdoors. Polish Radio External Service (Poland) via World Radio Network (WRN), relayed by WRMI (USA). Discussion of religion in Poland; Polish names. Heard Polish Radio External Service, World Radio Network, wrn.org and WRMI call letters. Approximate intermittent reception window. (UTC: 19:31–20:00; Antenna: Built-in telescoping whip.)",
+    "wikipedia": "https://en.wikipedia.org/wiki/WRMI"
   },
   {
     "frequency_khz": 9690,
