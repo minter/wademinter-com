@@ -803,7 +803,7 @@
     "first_heard": "2026-12-30",
     "miles": 220,
     "wikipedia": "https://en.wikipedia.org/wiki/WJFK_(AM)",
-    "identified_by": "Heard WJFK call letters on air; strong signal; received around 4:00 PM ET (21:00 UTC)"
+    "identified_by": "WJFK call letters; strong late-afternoon signal"
   },
   {
     "frequency_khz": 1590,
@@ -881,7 +881,7 @@
     "first_heard": "2026-12-30",
     "miles": 3950,
     "wikipedia": "https://en.wikipedia.org/wiki/Radio_Exterior_de_Espa%C3%B1a",
-    "identified_by": "Matched to the official RTVE livestream; first European reception on Philco."
+    "identified_by": "Matched to the live stream; first European catch on the Philco"
   },
   {
     "frequency_khz": 9930,
@@ -907,7 +907,7 @@
     "first_heard": "2026-12-30",
     "miles": 8790,
     "wikipedia": "https://en.wikipedia.org/wiki/Madagascar_World_Voice",
-    "identified_by": "Faint program audio matched to 11610 kHz on Tecsun PL-330; Mandarin speech and 2100–2200 UTC B26 schedule match. First African reception on Philco. Reception at 16:25 EST (21:25 UTC). At 17:00 EST (22:00 UTC), the Mandarin programming ended and Arabic-sounding music began, matching the scheduled changeover from The Light of Life to Radio Feda."
+    "identified_by": "Faint Mandarin programming matched on the Tecsun; heard the scheduled 22:00 UTC switch to Arabic-sounding music. First African catch on the Philco"
   },
   {
     "frequency_khz": 12160,

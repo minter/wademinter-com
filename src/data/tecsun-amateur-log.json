@@ -6,7 +6,7 @@
     "city": "Virginia Beach, VA",
     "miles": 155,
     "first_heard": "2026-12-27",
-    "identified_by": "On-air self-identification; location agrees with license and club listings. Probable 40 Meter Daily Net (Hampton Roads); repeated “73” heard."
+    "identified_by": "Gave call sign on air; probably the 40 Meter Daily Net"
   },
   {
     "frequency_khz": 7188,
@@ -15,6 +15,6 @@
     "city": "Near Ocala, FL (Dunnellon license)",
     "miles": 535,
     "first_heard": "2026-12-27",
-    "identified_by": "Heard the operator speaking and reporting a location outside Ocala, consistent with the Dunnellon license. Same probable 40 Meter Daily Net session as KN4KL."
+    "identified_by": "Gave a location near Ocala; probably the same net as KN4KL"
   }
 ]
