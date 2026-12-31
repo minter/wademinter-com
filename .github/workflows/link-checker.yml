@@ -25,17 +25,19 @@ jobs:
         run: npm ci
       - name: Build
         run: npx astro build
+      # Lychee can't parse at:// identifiers and reports them as errors, even when excluded.
+      - name: Drop at:// link tags
+        run: find dist -name '*.html' -exec sed -i -E 's|<link[^>]*href="at://[^>]*>||g' {} +
       - name: Check links
         uses: lycheeverse/lychee-action@v2
         with:
           # 403 and 429 mean the site is up but refuses automated checks.
-          # Excluded: at:// identifiers, the 404 page's own canonical URL, and Instagram (always rate-limits).
+          # Excluded: the 404 page's own canonical URL, and sites that block automated checks outright.
           args: >-
             --no-progress
             --root-dir "${{ github.workspace }}/dist"
             --accept "200..=299,403,429"
-            --exclude "^at://"
             --exclude "^https://wademinter\\.com/404/"
-            --exclude "^https://(www\\.)?instagram\\.com/"
+            --exclude "^https://(www\\.)?(instagram|wcnc|newsobserver)\\.com/"
             ./dist
           fail: true
