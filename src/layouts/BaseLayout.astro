@@ -96,43 +96,49 @@ const imageUrl = featuredImage ? new URL(featuredImage, Astro.site).href : defau
 
   <!-- Lightbox for gallery images -->
   <script>
-    // Listen on document so galleries reached through ClientRouter navigation work too.
-    let lightbox: HTMLElement | undefined
-
+    // A modal <dialog> handles Escape, keeps focus inside, and returns it to the photo on close.
+    // Listeners go on document so galleries reached through ClientRouter navigation work too.
     function openLightbox(source: HTMLImageElement) {
-      // Navigation replaces the body, taking any earlier lightbox with it.
-      if (!lightbox?.isConnected) {
-        lightbox = document.createElement('div')
-        lightbox.className = 'lightbox'
-        lightbox.innerHTML = '<img src="" alt=""><div class="lightbox-caption"></div>'
-        lightbox.addEventListener('click', closeLightbox)
-        document.body.append(lightbox)
-      }
-      const image = lightbox.querySelector('img')!
+      const dialog = document.createElement('dialog')
+      dialog.className = 'lightbox'
+      dialog.setAttribute('aria-label', source.alt || 'Photo')
+      dialog.innerHTML = `
+        <img alt="">
+        <div class="lightbox-caption"></div>
+        <button type="button" class="lightbox-close" aria-label="Close">&times;</button>
+      `
+      const image = dialog.querySelector('img')!
       image.src = source.src
       image.alt = source.alt
-      lightbox.querySelector('.lightbox-caption')!.textContent = source.alt
-      lightbox.style.display = 'flex'
-      void lightbox.offsetWidth // apply display first so the fade-in runs
-      lightbox.classList.add('active')
+      dialog.querySelector('.lightbox-caption')!.textContent = source.alt
+      dialog.addEventListener('click', () => dialog.close())
+      dialog.addEventListener('close', () => dialog.remove())
+      document.body.append(dialog)
+      dialog.showModal()
     }
 
-    function closeLightbox() {
-      const closing = lightbox
-      if (!closing) return
-      closing.classList.remove('active')
-      setTimeout(() => {
-        if (!closing.classList.contains('active')) closing.style.display = 'none'
-      }, 200)
-    }
+    const galleryImage = (event: Event) => (event.target as Element).closest<HTMLImageElement>('.gallery img')
 
     document.addEventListener('click', event => {
-      const image = (event.target as Element).closest<HTMLImageElement>('.gallery img')
+      const image = galleryImage(event)
       if (image) openLightbox(image)
     })
 
     document.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && lightbox?.classList.contains('active')) closeLightbox()
+      if (event.key !== 'Enter' && event.key !== ' ') return
+      const image = galleryImage(event)
+      if (!image) return
+      event.preventDefault()
+      openLightbox(image)
+    })
+
+    // Gallery photos come from Markdown, so make them keyboard-operable here.
+    document.addEventListener('astro:page-load', () => {
+      document.querySelectorAll<HTMLImageElement>('.gallery img').forEach(image => {
+        image.tabIndex = 0
+        image.setAttribute('role', 'button')
+        image.setAttribute('aria-haspopup', 'dialog')
+      })
     })
   </script>
 </body>

@@ -25,25 +25,25 @@ If you'd like me to speak at or emcee your event, [get in touch](/contact).
 
 A conversation with Meghan Lamontagne about life as the PA announcer for the Carolina Hurricanes — from my first game as a season ticket member to becoming a staple of the Canes game-day experience. We talk hockey, the behind-the-scenes of production and entertainment at Lenovo Center, and how I keep my voice game-ready for 41+ nights a year.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/VXmX1zCinVg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/VXmX1zCinVg" title="Iced Tea with Meghan Lamontagne podcast interview" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### Building Weird Things With The National Hockey League Using Ruby!
 
 What happens when an NHL PA announcer who writes Ruby decides to automate his car, build game bots, and generally mash up hockey APIs with everything?
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/5FoxERw7F2Y" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/5FoxERw7F2Y" title="Talk: Building Weird Things With The National Hockey League Using Ruby!" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### Building a Pipeline: The Case for Hiring Junior Developers
 
 Why your team needs junior developers, how to find them, and how to set them up for success. Delivered at both OSCON US and OSCON Europe (London).
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/oL7H1aCJcxg" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/oL7H1aCJcxg" title="Talk: Building a Pipeline, The Case for Hiring Junior Developers" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ### You Code Like a Sysadmin
 
 On impostor syndrome, career identity, and what happens when you realize the label you've been given doesn't match the work you actually do.
 
-<iframe width="560" height="315" src="https://www.youtube.com/embed/ZjdqP-REoqc" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+<iframe width="560" height="315" src="https://www.youtube.com/embed/ZjdqP-REoqc" title="Talk: You Code Like a Sysadmin" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
 
 ---
 
