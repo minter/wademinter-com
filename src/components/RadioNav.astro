@@ -1,10 +1,12 @@
 ---
+import { describeLog, type DxStation } from '../lib/dx-log'
+
 interface Props {
   current: 'philco' | 'tecsun'
-  stationCount: number
+  stations: readonly DxStation[]
 }
 
-const { current, stationCount } = Astro.props
+const { current, stations } = Astro.props
 const receivers = [
   { id: 'philco', href: '/radio', name: 'Philco 46-1226' },
   { id: 'tecsun', href: '/radio/tecsun', name: 'Tecsun PL-330' },
@@ -20,7 +22,7 @@ const receivers = [
     ))}
   </div>
   <a href="#station-log" class="dx-jump">
-    Jump to the station log ({stationCount} {stationCount === 1 ? 'station' : 'stations'}) <span aria-hidden="true">↓</span>
+    Jump to the station log ({describeLog(stations)}) <span aria-hidden="true">↓</span>
   </a>
 </nav>
 

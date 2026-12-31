@@ -26,6 +26,33 @@ export const formatFrequency = (station: DxStation) => {
   return `${station.frequency_khz} kHz`
 }
 
+// Numbered transmitters (WWCR-2, WWCR-3) belong to one station.
+const stationKey = (station: DxStation) => station.call_sign.replace(/-\d+$/, '')
+
+const countStations = (stations: readonly DxStation[]) => new Set(stations.map(stationKey)).size
+const countFrequencies = (stations: readonly DxStation[]) => new Set(stations.map(s => s.frequency_khz)).size
+
+const countLabel = (stations: readonly DxStation[]) => {
+  const frequencies = countFrequencies(stations)
+  return `${countStations(stations) === 1 ? 'station' : 'stations'} on ${frequencies} ${frequencies === 1 ? 'frequency' : 'frequencies'}`
+}
+
+export const describeLog = (stations: readonly DxStation[]) => `${countStations(stations)} ${countLabel(stations)}`
+
+// The station's other logged frequencies, e.g. "5.85, 5.95 and 9.395 MHz"; empty when there are none.
+export const alsoHeardOn = (station: DxStation, stations: readonly DxStation[]) => {
+  const others = stations
+    .filter(s => stationKey(s) === stationKey(station) && s.frequency_khz !== station.frequency_khz)
+    .sort((a, b) => a.frequency_khz - b.frequency_khz)
+  const labels = [...new Set(others.map(formatFrequency))]
+  const units = new Set(labels.map(label => label.split(' ')[1]))
+  // Name a shared unit once, at the end.
+  const parts = units.size === 1
+    ? labels.map((label, i) => i < labels.length - 1 ? label.split(' ')[0] : label)
+    : labels
+  return parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0] ?? ''
+}
+
 export const getDxStats = (stations: readonly DxStation[]) => {
   const regions = new Set(stations.map(s => s.city.split(', ').at(-1)).filter(Boolean))
 
@@ -41,9 +68,9 @@ export const getDxStats = (stations: readonly DxStation[]) => {
   }
 
   const summary = [
-    { value: stations.length, label: 'stations logged' },
+    { value: countStations(stations), label: countLabel(stations) },
     { value: regions.size, label: 'states, provinces, DC & countries' },
-    { value: stations.filter(s => s.miles >= 500).length, label: 'stations 500+ miles away' },
+    { value: countStations(stations.filter(s => s.miles >= 500)), label: 'stations 500+ miles away' },
   ]
 
   // AM is the existing data-file code for the mediumwave broadcast band.

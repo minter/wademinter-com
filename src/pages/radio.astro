@@ -11,7 +11,7 @@ const { Content } = await render(project)
 ---
 
 <ProjectLayout {...project.data}>
-  <RadioNav current="philco" stationCount={stations.length} />
+  <RadioNav current="philco" stations={stations} />
   <Content />
   <DxLog stations={stations} receiver="Philco 46-1226" />
 </ProjectLayout>
