@@ -1,0 +1,15 @@
+[
+  {
+    "frequency_khz": 11610,
+    "band": "SW",
+    "call_sign": "MWV",
+    "name": "Madagascar World Voice – The Light of Life / Radio Feda",
+    "city": "Mahajanga, Madagascar",
+    "format": "Mandarin and Arabic Christian programming",
+    "power": "100 kW",
+    "first_heard": "2026-12-30",
+    "miles": 8790,
+    "wikipedia": "https://en.wikipedia.org/wiki/Madagascar_World_Voice",
+    "identified_by": "Received on 11610 kHz on the Tecsun PL-330 while confirming the Philco reception; Mandarin programming matched the 2100–2200 UTC schedule. At 17:00 EST (22:00 UTC), Mandarin programming ended and Arabic-sounding music began, consistent with the scheduled changeover from The Light of Life to Radio Feda."
+  }
+]

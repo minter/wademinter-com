@@ -18,5 +18,7 @@ jobs:
           cache: npm
       - name: Install dependencies
         run: npm ci
+      - name: Test DX log calculations
+        run: node --test tests/dx-log.test.ts
       - name: Build
         run: npx astro build

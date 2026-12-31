@@ -76,6 +76,6 @@ AM itself is fading now. WBT in Charlotte, a 50,000-watt giant, now plays a musi
 
 The shortwave dial glass is printed with London, Berlin, Rome, Spain, Japan and Australia. In 1946, shortwave was how Americans heard the rest of the world directly, and the bands this radio covers, 9.3 to 15.5 MHz, were where the big international broadcasters lived.
 
-Most of them have since left. The BBC World Service, for one, stopped broadcasting to North America on shortwave in 2001. All of my shortwave catches so far are religious broadcasters in Tennessee.
+Most of them have since left. The BBC World Service, for one, stopped broadcasting to North America on shortwave in 2001. My shortwave catches include religious broadcasters in Tennessee and international signals from Spain and Madagascar.
 
-Everything below was heard on the Philco itself from Wake Forest, NC, and identified by a station ID, a local ad or game broadcast, or by matching the audio to the station's live stream.
+Everything below was heard on the Philco itself from Wake Forest, NC, and identified by a station ID, a local ad or game broadcast, matching audio against a live stream or broadcast schedule, or comparing a signal with my Tecsun PL-330. The portable has its own [Tecsun DX log](/radio/tecsun) so the two radios' reception records stay separate.

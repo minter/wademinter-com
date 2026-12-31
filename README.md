@@ -223,6 +223,17 @@ import PageLayout from '../layouts/PageLayout.astro'
 </PageLayout>
 ```
 
+### Radio DX Logs
+
+- `src/data/dx-log.json`: Philco 46-1226 receptions, displayed at `/radio#station-log`.
+- `src/data/tecsun-dx-log.json`: Tecsun PL-330 receptions, displayed at `/radio/tecsun#station-log`.
+
+Both files use the same entry shape and the shared `DxLog.astro` component. Store frequencies in kHz, using `AM` for mediumwave, `SW` for shortwave, `LW` for longwave, and `FM` for FM. Use the actual first-heard date for each receiver (YYYY-MM-DD) and record how the reception was identified in `identified_by`. Record distances in miles from Wake Forest to the station or transmitter location. The `wikipedia` link is optional.
+
+A station can appear in both files when it was actually heard on both radios. Do not duplicate entries just because a receiver could theoretically receive them. Distance records are calculated separately for each receiver and each band (LW and FM cards appear when there are entries for those bands).
+
+Run `node --test tests/dx-log.test.ts` to check the shared record and frequency calculations.
+
 ### Images
 
 Place image files in `public/images/` and reference them with absolute paths starting with `/images/`. Subdirectories are fine (e.g., `/images/blog/`, `/images/site/canes-gallery/`).
