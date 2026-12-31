@@ -3,7 +3,7 @@ title: 'Code'
 subtitle: 'Software I build at the intersection of hockey, improv, and technology'
 date: 2020-12-18
 description: I build software that solves problems I care about — from improv comedy audio tools to NHL game bots to interactive fan experiences.
-featured_image: '/images/site/cursor-screenshot.png'
+featured_image: '/images/site/cursor-screenshot.webp'
 permalink: '/software'
 sort_order: 4
 ---
@@ -31,7 +31,7 @@ Built with Electron, Electron Builder, Node.js, SQLite, WaveSurfer.js,
 Howler, Bootstrap, Playwright, and Vitest. Actively developed since 2000
 in various forms — from the original Perl/Tk version to today's Electron app.
 
-![Mx. Voice desktop application](/images/site/software/mxvoice-screenshot.png)
+![Mx. Voice desktop application](/images/site/software/mxvoice-screenshot.webp)
 
 ---
 
@@ -55,7 +55,7 @@ ngrok, Firebase, the NHL API, Stream Deck, and Playwright. Designed for
 live event use by any NHL team, with dual-monitor support, game lifecycle
 management, and per-party configuration.
 
-![Watch Party Games display window](/images/site/software/watch-party-games-screenshot.png)
+![Watch Party Games display window](/images/site/software/watch-party-games-screenshot.webp)
 
 ---
 
@@ -74,7 +74,7 @@ retired when that platform went sideways.
 
 Built with Ruby on Rails, Sidekiq, Redis, Bluesky, and the NHL API. Open source.
 
-![Rod The Bot posting a goal update on Bluesky](/images/site/software/rod-the-bot-screenshot.png)
+![Rod The Bot posting a goal update on Bluesky](/images/site/software/rod-the-bot-screenshot.webp)
 
 ---
 
@@ -106,7 +106,7 @@ OAuth login for authentication.
 
 Built with Ruby on Rails, Sidekiq, and Redis.
 
-![RosterFlash web application](/images/site/software/rosterflash-screenshot.png)
+![RosterFlash web application](/images/site/software/rosterflash-screenshot.webp)
 
 ---
 
@@ -125,4 +125,4 @@ I'm the founder and COO. Built with Ruby on Rails, Node.js, Sidekiq, Puma, AWS (
 
 **In the press**: [Suggestion Ox Provides Employees Tools To Provide Feedback Anonymously](https://grepbeat.com/2023/08/08/suggestion-ox-provides-employees-tools-to-provide-feedback-anonymously/) — GrepBeat
 
-![Suggestion Ox web application](/images/site/software/suggestion-ox-screenshot.png)
+![Suggestion Ox web application](/images/site/software/suggestion-ox-screenshot.webp)

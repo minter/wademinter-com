@@ -13,7 +13,7 @@ const { title, subtitle, image, imagePosition = 'center', showSocials = false } 
 <section class="relative overflow-hidden bg-[var(--color-hero-bg)]">
   {image && (
     <div class="absolute inset-0">
-      <img src={image} alt="" class="w-full h-full object-cover" style={`object-position: ${imagePosition}`} />
+      <img src={image} alt="" loading="eager" fetchpriority="high" class="w-full h-full object-cover" style={`object-position: ${imagePosition}`} />
       <div class="absolute inset-0 bg-[var(--color-hero-bg)] opacity-80"></div>
     </div>
   )}
