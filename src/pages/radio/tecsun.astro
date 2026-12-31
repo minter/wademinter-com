@@ -2,15 +2,22 @@
 import PageLayout from '../../layouts/PageLayout.astro'
 import RadioNav from '../../components/RadioNav.astro'
 import DxLog from '../../components/DxLog.astro'
+import OtherReceptionLog from '../../components/OtherReceptionLog.astro'
 import stations from '../../data/tecsun-dx-log.json'
+import amateur from '../../data/tecsun-amateur-log.json'
+import utility from '../../data/tecsun-utility-log.json'
 ---
 
 <PageLayout
   title="Tecsun PL-330"
   subtitle="DXing with a modern portable radio"
-  description="A separate log of mediumwave and shortwave stations received on the Tecsun PL-330 portable radio in Wake Forest, North Carolina."
+  description="Mediumwave, shortwave, amateur radio and utility receptions on the Tecsun PL-330 portable radio in Wake Forest, North Carolina."
 >
   <RadioNav current="tecsun" stationCount={stations.length} />
+  <nav class="other-log-links" aria-label="Other reception logs">
+    <a href="#amateur-log">Amateur radio ({amateur.length}) ↓</a>
+    <a href="#utility-log">Utility ({utility.length}) ↓</a>
+  </nav>
 
   <p>
     The Tecsun PL-330 is a modern portable companion to my
@@ -26,5 +33,26 @@ import stations from '../../data/tecsun-dx-log.json'
     Each receiver keeps its own distance records.
   </p>
 
+  <p>
+    These logs include high-confidence identifications from my listening workbook,
+    with repeat broadcast receptions grouped by station and frequency. Dates are in UTC.
+    Tentative or unidentified signals remain in the workbook. Amateur and utility
+    receptions are listed separately and do not count toward the broadcast distance records.
+    A dash indicates unknown transmitter power.
+  </p>
+
   <DxLog stations={stations} receiver="Tecsun PL-330" />
+  <OtherReceptionLog title="Amateur radio receptions" sectionId="amateur-log" entries={amateur} />
+  <OtherReceptionLog title="Utility receptions" sectionId="utility-log" entries={utility} />
 </PageLayout>
+
+<style>
+  .other-log-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1rem;
+    margin: -0.5rem 0 1.5rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+  }
+</style>

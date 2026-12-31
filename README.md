@@ -226,11 +226,15 @@ import PageLayout from '../layouts/PageLayout.astro'
 ### Radio DX Logs
 
 - `src/data/dx-log.json`: Philco 46-1226 receptions, displayed at `/radio#station-log`.
-- `src/data/tecsun-dx-log.json`: Tecsun PL-330 receptions, displayed at `/radio/tecsun#station-log`.
+- `src/data/tecsun-dx-log.json`: Tecsun PL-330 broadcast receptions, displayed at `/radio/tecsun#station-log`.
+- `src/data/tecsun-amateur-log.json`: identified amateur-radio receptions, displayed at `/radio/tecsun#amateur-log`.
+- `src/data/tecsun-utility-log.json`: identified utility receptions, displayed at `/radio/tecsun#utility-log`.
 
-Both files use the same entry shape and the shared `DxLog.astro` component. Store frequencies in kHz, using `AM` for mediumwave, `SW` for shortwave, `LW` for longwave, and `FM` for FM. Use the actual first-heard date for each receiver (YYYY-MM-DD) and record how the reception was identified in `identified_by`. Record distances in miles from Wake Forest to the station or transmitter location. The `wikipedia` link is optional.
+Both broadcast files use the same entry shape and the shared `DxLog.astro` component. Store frequencies in kHz, using `AM` for mediumwave, `SW` for shortwave, `LW` for longwave, and `FM` for FM. Use the actual first-heard date for each receiver (YYYY-MM-DD) and record how the reception was identified in `identified_by`. Record distances in miles from Wake Forest to the station or transmitter location. The `wikipedia` link is optional.
 
 A station can appear in both files when it was actually heard on both radios. Do not duplicate entries just because a receiver could theoretically receive them. Distance records are calculated separately for each receiver and each band (LW and FM cards appear when there are entries for those bands).
+
+The Tecsun public log includes high-confidence identifications from the listening workbook, dated in UTC; tentative/unidentified observations remain in the workbook. Amateur and utility logs share `OtherReceptionLog.astro` and record `frequency_khz`, `mode`, `call_sign`, `city`, `miles`, `first_heard`, and `identified_by`, with optional name, UTC time, signal/SNR and antenna. They do not contribute to the broadcast record cards.
 
 Run `node --test tests/dx-log.test.ts` to check the shared record and frequency calculations.
 

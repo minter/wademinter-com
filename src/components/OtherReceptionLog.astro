@@ -1,0 +1,127 @@
+---
+import { formatMiles } from '../lib/dx-log'
+
+interface Reception {
+  frequency_khz: number
+  mode: string
+  call_sign: string
+  name?: string
+  city: string
+  miles: number
+  first_heard: string
+  time_utc?: string
+  signal_dbuv?: number
+  snr_db?: number
+  antenna?: string
+  identified_by: string
+}
+
+interface Props {
+  title: string
+  sectionId: string
+  entries: readonly Reception[]
+}
+
+const { title, sectionId, entries } = Astro.props
+const log = [...entries].sort((a, b) => a.frequency_khz - b.frequency_khz || a.call_sign.localeCompare(b.call_sign))
+const frequency = (khz: number) =>
+  khz >= 1000 ? `${(khz / 1000).toFixed(3).replace(/\.?0+$/, '')} MHz` : `${khz} kHz`
+const formatDate = (iso: string) =>
+  new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
+---
+
+<section aria-labelledby={sectionId}>
+  <h2 id={sectionId}>{title}</h2>
+  {log.length ? (
+    <ul class="other-log" aria-label={title}>
+      {log.map(entry => (
+        <li class="other-row">
+          <div class="other-frequency">
+            <strong>{frequency(entry.frequency_khz)}</strong>
+            <span class="other-mode">{entry.mode}</span>
+          </div>
+          <div class="other-station">
+            <strong>{entry.call_sign}</strong>
+            {entry.name && <span>{entry.name}</span>}
+            <span>{entry.city} · {formatMiles(entry.miles)}</span>
+            <span class="other-meta">{formatDate(entry.first_heard)}{entry.time_utc && ` · ${entry.time_utc} UTC`}</span>
+            {(entry.signal_dbuv != null || entry.snr_db != null || entry.antenna) && (
+              <span class="other-meta">
+                {[entry.signal_dbuv != null ? `Signal: ${entry.signal_dbuv} dBµ` : '',
+                  entry.snr_db != null ? `SNR: ${entry.snr_db} dB` : '', entry.antenna].filter(Boolean).join(' · ')}
+              </span>
+            )}
+            <span class="other-note">{entry.identified_by}</span>
+          </div>
+        </li>
+      ))}
+    </ul>
+  ) : (
+    <p>No identified receptions logged yet.</p>
+  )}
+</section>
+
+<style>
+  h2 {
+    scroll-margin-top: 1.5rem;
+  }
+
+  .other-log {
+    padding: 0;
+    list-style: none;
+    margin: 0 0 1.5rem;
+    font-size: 0.95rem;
+    line-height: 1.4;
+  }
+
+  .other-row {
+    display: grid;
+    grid-template-columns: 6.5rem minmax(0, 1fr);
+    gap: 0.25rem 1rem;
+    padding: 1rem 0;
+    border-top: 1px solid var(--color-border);
+  }
+
+  :global(.dark) .other-row {
+    border-top-color: #374151;
+  }
+
+  .other-frequency, .other-station {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.2rem;
+  }
+
+  .other-frequency {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .other-mode {
+    padding: 0 0.35rem;
+    border-radius: 0.25rem;
+    font-size: 0.7rem;
+    font-weight: 700;
+    color: var(--color-hero-text);
+    background: var(--color-hero-bg);
+  }
+
+  :global(.dark) .other-mode {
+    background: #374151;
+  }
+
+  .other-meta, .other-note {
+    font-size: 0.85rem;
+    color: var(--color-text-medium);
+    overflow-wrap: anywhere;
+  }
+
+  .other-note {
+    font-style: italic;
+  }
+
+  :global(.dark) .other-meta, :global(.dark) .other-note {
+    color: #a0a0a0;
+  }
+</style>
