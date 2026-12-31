@@ -236,7 +236,9 @@ A station can appear in both files when it was actually heard on both radios. Do
 
 The Tecsun public log includes high-confidence identifications from the listening workbook, dated in UTC; tentative/unidentified observations remain in the workbook. Amateur and utility logs share `OtherReceptionLog.astro` and record `frequency_khz`, `mode`, `call_sign`, `city`, `miles`, `first_heard`, and `identified_by`, with optional name, UTC time, signal/SNR and antenna. They do not contribute to the broadcast record cards.
 
-Run `node --test tests/dx-log.test.ts` to check the shared record and frequency calculations.
+Give each frequency its own entry, even when the station is already logged elsewhere on the dial. The page counts distinct stations and distinct frequencies separately, and adds an "Also heard on" line to each entry whose station has other frequencies in the same log. Entries are matched by `call_sign`, ignoring a transmitter number such as the `-2` in `WWCR-2`, so spell a station's call sign the same way every time.
+
+Run `node --test tests/dx-log.test.ts` to check the shared count, cross-reference, record and frequency calculations.
 
 ### Images
 

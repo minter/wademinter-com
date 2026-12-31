@@ -1,5 +1,5 @@
 ---
-import { formatFrequency, formatMiles, getDxStats, type DxStation } from '../lib/dx-log'
+import { alsoHeardOn, formatFrequency, formatMiles, getDxStats, type DxStation } from '../lib/dx-log'
 
 interface Props {
   stations: readonly DxStation[]
@@ -9,6 +9,7 @@ interface Props {
 const { stations, receiver } = Astro.props
 const log = [...stations].sort((a, b) => a.frequency_khz - b.frequency_khz)
 const { summary, records } = getDxStats(log)
+const rows = log.map(s => ({ ...s, alsoOn: alsoHeardOn(s, log) }))
 
 const formatDate = (iso: string) =>
   new Date(`${iso}T12:00:00`).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })
@@ -47,7 +48,7 @@ const formatDate = (iso: string) =>
       <span>Format &amp; power</span>
       <span>First heard</span>
     </li>
-    {log.map(s => (
+    {rows.map(s => (
       <li class="dx-row">
         <span class="dx-freq">
           {formatFrequency(s)}
@@ -58,6 +59,7 @@ const formatDate = (iso: string) =>
             ? <a href={s.wikipedia} class="dx-call" target="_blank" rel="noopener noreferrer">{s.call_sign}</a>
             : <span class="dx-call">{s.call_sign}</span>}
           <span class="dx-name">{s.name}</span>
+          {s.alsoOn && <span class="dx-also">Also heard on {s.alsoOn}</span>}
           <span class="dx-how">{s.identified_by}</span>
         </span>
         <span class="dx-location">
@@ -258,12 +260,14 @@ const formatDate = (iso: string) =>
     font-weight: 600;
   }
 
+  .dx-also,
   .dx-how,
   .dx-sub {
     font-size: 0.85rem;
     color: var(--color-text-medium);
   }
 
+  :global(.dark) .dx-also,
   :global(.dark) .dx-how,
   :global(.dark) .dx-sub,
   :global(.dark) .dx-date,
