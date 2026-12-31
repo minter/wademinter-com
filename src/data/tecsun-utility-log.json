@@ -1,0 +1,16 @@
+[
+  {
+    "frequency_khz": 5000,
+    "mode": "AM",
+    "call_sign": "WWV",
+    "name": "NIST time signal",
+    "city": "Fort Collins, CO",
+    "miles": 1490,
+    "first_heard": "2026-12-29",
+    "time_utc": "04:31",
+    "signal_dbuv": 40,
+    "snr_db": 12,
+    "antenna": "Built-in telescoping whip",
+    "identified_by": "Male UTC time announcement identifies WWV rather than WWVH. Approximate time of report."
+  }
+]

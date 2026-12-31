@@ -1,0 +1,20 @@
+[
+  {
+    "frequency_khz": 7188,
+    "mode": "LSB",
+    "call_sign": "KN4KL",
+    "city": "Virginia Beach, VA",
+    "miles": 155,
+    "first_heard": "2026-12-27",
+    "identified_by": "On-air self-identification; location agrees with license and club listings. Probable 40 Meter Daily Net (Hampton Roads); repeated “73” heard."
+  },
+  {
+    "frequency_khz": 7188,
+    "mode": "LSB",
+    "call_sign": "W4IEE",
+    "city": "Near Ocala, FL (Dunnellon license)",
+    "miles": 535,
+    "first_heard": "2026-12-27",
+    "identified_by": "Heard the operator speaking and reporting a location outside Ocala, consistent with the Dunnellon license. Same probable 40 Meter Daily Net session as KN4KL."
+  }
+]
