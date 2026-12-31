@@ -1,6 +1,7 @@
 import { StandardSitePublisher, transformContent } from '@bryanguffey/astro-standard-site';
 import { readFileSync, readdirSync } from 'fs';
 import { join } from 'path';
+import { listRecords } from './list-records.ts';
 
 const BLOG_DIR = join(import.meta.dirname, '..', 'src', 'content', 'blog');
 const SITE_URL = 'https://wademinter.com';
@@ -14,14 +15,10 @@ const publisher = new StandardSitePublisher({
 await publisher.login();
 
 // Fetch existing documents to avoid duplicates
-const existingRes = await fetch(
-  `https://bsky.social/xrpc/com.atproto.repo.listRecords?repo=${DID}&collection=site.standard.document&limit=100`
-);
-const existingData = await existingRes.json();
 const existingPaths = new Map<string, string>();
-for (const record of existingData.records || []) {
+for (const record of await listRecords(DID, 'site.standard.document')) {
   if (record.value?.path) {
-    existingPaths.set(record.value.path, record.uri.split('/').pop());
+    existingPaths.set(record.value.path, record.uri.split('/').pop()!);
   }
 }
 
