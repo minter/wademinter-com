@@ -113,7 +113,7 @@ I'm an occasional guest on a couple of radio programs:
 * Improv: Think, React, Go! — LISA
 * Improv: Think, React, Go! — OSCON
 * Improve Your Team With Improv — OSCON
-* [Wide Teams Podcast](https://www.wideteams.com/2012/09/12/episode-49-wade-minter-and-andrew-berkowitz-of-teamsnap/)
+* [Wide Teams Podcast](https://web.archive.org/web/20251110071634/http://www.wideteams.com/2012/09/12/episode-49-wade-minter-and-andrew-berkowitz-of-teamsnap/)
 * Build A Better Team With Improv — OSCON
 * [Customer Service for Sysadmins](https://www.youtube.com/watch?v=OPSBNWLy9mA) — LISA
 * Using OpenStack APIs: Present And Future — OSCON

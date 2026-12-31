@@ -22,10 +22,10 @@ const menuItems = [
         class="p-2 text-[var(--color-text-medium)] dark:text-gray-400 hover:text-[var(--color-accent)] transition-colors"
         aria-label="Toggle dark mode"
       >
-        <svg id="theme-icon-light" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
         </svg>
-        <svg id="theme-icon-dark" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <svg class="w-5 h-5 dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
         </svg>
       </button>
@@ -77,41 +77,20 @@ const menuItems = [
   </nav>
 </header>
 
-<script is:inline>
-  // Theme management
-  function getTheme() {
-    if (typeof localStorage !== 'undefined' && localStorage.getItem('theme')) {
-      return localStorage.getItem('theme');
+<script>
+  // Listen on document: ClientRouter replaces the header on every navigation without rerunning scripts.
+  document.addEventListener('click', event => {
+    const target = event.target as Element
+
+    if (target.closest('#theme-toggle')) {
+      const dark = document.documentElement.classList.toggle('dark')
+      localStorage.setItem('theme', dark ? 'dark' : 'light')
     }
-    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-  }
 
-  function applyTheme(theme) {
-    document.documentElement.classList.toggle('dark', theme === 'dark');
-    var iconLight = document.getElementById('theme-icon-light');
-    var iconDark = document.getElementById('theme-icon-dark');
-    if (iconLight && iconDark) {
-      iconLight.classList.toggle('hidden', theme !== 'dark');
-      iconDark.classList.toggle('hidden', theme === 'dark');
+    if (target.closest('#menu-toggle')) {
+      for (const id of ['mobile-menu', 'menu-icon-open', 'menu-icon-close']) {
+        document.getElementById(id)?.classList.toggle('hidden')
+      }
     }
-  }
-
-  applyTheme(getTheme());
-
-  document.getElementById('theme-toggle').addEventListener('click', function() {
-    var current = getTheme();
-    var next = current === 'dark' ? 'light' : 'dark';
-    localStorage.setItem('theme', next);
-    applyTheme(next);
-  });
-
-  // Mobile menu
-  document.getElementById('menu-toggle').addEventListener('click', function() {
-    var menu = document.getElementById('mobile-menu');
-    var iconOpen = document.getElementById('menu-icon-open');
-    var iconClose = document.getElementById('menu-icon-close');
-    menu.classList.toggle('hidden');
-    iconOpen.classList.toggle('hidden');
-    iconClose.classList.toggle('hidden');
-  });
+  })
 </script>

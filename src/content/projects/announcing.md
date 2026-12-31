@@ -44,7 +44,7 @@ If you were to pick one person from Kenbridge, Virginia, who would make SportsCe
 * [From the Stands to the Scorer's Table, Hurricanes PA Announcer Wade Minter is Living the Dream](https://www.canescountry.com/2017/1/30/14315014/carolina-hurricanes-public-address-announcer-wade-minter-sportscenter-goal-call) — Canes Country
 * [Superfan with a microphone](https://www.sportsengine.com/article/ice-hockey/superfan-microphone) — SportsEngine
 * [From Carolina Hurricanes Fan To Announcer](https://magazine.wm.edu/online-exclusives/wade-minter.php) — William & Mary Magazine
-* [Minter: I want to be the loudest fan in the arena](https://www.wralsportsfan.com/hurricanes/audio/17901824/) — WRAL Sports Fan
+* Minter: I want to be the loudest fan in the arena — WRAL Sports Fan
 * [For the Love of the Game](https://www.tribehockey.com/news/2020/4/13/wademinter) — Tribe Hockey
 * [Setting, Scoring, and Announcing Goals All in a Day's Work For Minter](https://grepbeat.com/2018/11/13/setting-scoring-and-announcing-goals-all-in-a-days-work-for-minter/) — GrepBeat
 * [VIDEO: Hurricanes PA man scores in alumni game, takes mic to announce his goal](https://www.thescore.com/nhl/news/959996) — theScore

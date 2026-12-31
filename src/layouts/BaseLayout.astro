@@ -78,11 +78,6 @@ const imageUrl = featuredImage ? new URL(featuredImage, Astro.site).href : defau
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Muli:wght@300;400;600;700&display=swap" rel="stylesheet">
 
-  <!-- Icons -->
-  <script defer src="https://use.fontawesome.com/releases/v6.7.1/js/solid.js" crossorigin="anonymous"></script>
-  <script defer src="https://use.fontawesome.com/releases/v6.7.1/js/brands.js" crossorigin="anonymous"></script>
-  <script defer src="https://use.fontawesome.com/releases/v6.7.1/js/fontawesome.js" crossorigin="anonymous"></script>
-
   <!-- Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-M2Q38EYFGX"></script>
   <script is:inline>
@@ -99,57 +94,46 @@ const imageUrl = featuredImage ? new URL(featuredImage, Astro.site).href : defau
   </main>
   <Footer />
 
-  <!-- Lazy-load images in prose/gallery content -->
-  <script is:inline>
-    document.addEventListener('DOMContentLoaded', function() {
-      document.querySelectorAll('.prose img, .gallery img').forEach(function(img) {
-        img.setAttribute('loading', 'lazy');
-        img.setAttribute('decoding', 'async');
-      });
-    });
-  </script>
-
   <!-- Lightbox for gallery images -->
-  <script is:inline>
-    document.addEventListener('DOMContentLoaded', function() {
-      var galleries = document.querySelectorAll('.gallery');
-      if (!galleries.length) return;
+  <script>
+    // Listen on document so galleries reached through ClientRouter navigation work too.
+    let lightbox: HTMLElement | undefined
 
-      var lightbox = document.createElement('div');
-      lightbox.className = 'lightbox';
-      lightbox.innerHTML = '<img src="" alt=""><div class="lightbox-caption"></div>';
-      document.body.appendChild(lightbox);
+    function openLightbox(source: HTMLImageElement) {
+      // Navigation replaces the body, taking any earlier lightbox with it.
+      if (!lightbox?.isConnected) {
+        lightbox = document.createElement('div')
+        lightbox.className = 'lightbox'
+        lightbox.innerHTML = '<img src="" alt=""><div class="lightbox-caption"></div>'
+        lightbox.addEventListener('click', closeLightbox)
+        document.body.append(lightbox)
+      }
+      const image = lightbox.querySelector('img')!
+      image.src = source.src
+      image.alt = source.alt
+      lightbox.querySelector('.lightbox-caption')!.textContent = source.alt
+      lightbox.style.display = 'flex'
+      void lightbox.offsetWidth // apply display first so the fade-in runs
+      lightbox.classList.add('active')
+    }
 
-      var lbImg = lightbox.querySelector('img');
-      var lbCaption = lightbox.querySelector('.lightbox-caption');
+    function closeLightbox() {
+      const closing = lightbox
+      if (!closing) return
+      closing.classList.remove('active')
+      setTimeout(() => {
+        if (!closing.classList.contains('active')) closing.style.display = 'none'
+      }, 200)
+    }
 
-      galleries.forEach(function(gallery) {
-        gallery.querySelectorAll('img').forEach(function(img) {
-          img.addEventListener('click', function() {
-            lbImg.src = img.src;
-            lbImg.alt = img.alt;
-            lbCaption.textContent = img.alt;
-            lightbox.style.display = 'flex';
-            requestAnimationFrame(function() {
-              lightbox.classList.add('active');
-            });
-          });
-        });
-      });
+    document.addEventListener('click', event => {
+      const image = (event.target as Element).closest<HTMLImageElement>('.gallery img')
+      if (image) openLightbox(image)
+    })
 
-      lightbox.addEventListener('click', function() {
-        lightbox.classList.remove('active');
-        setTimeout(function() {
-          lightbox.style.display = 'none';
-        }, 200);
-      });
-
-      document.addEventListener('keydown', function(e) {
-        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
-          lightbox.click();
-        }
-      });
-    });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && lightbox?.classList.contains('active')) closeLightbox()
+    })
   </script>
 </body>
 </html>

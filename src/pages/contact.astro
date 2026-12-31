@@ -9,7 +9,7 @@ import PageLayout from '../layouts/PageLayout.astro'
   featured_image="/images/site/contact.jpg"
 >
   <div class="mb-8">
-    <form method="post" action="https://faas-nyc1-2ef2e6cc.doserverless.co/api/v1/web/fn-9c0cb262-5a87-4b3f-affc-e4f730ee927b/site/contact" class="space-y-6">
+    <form id="contact-form" method="post" action="https://faas-nyc1-2ef2e6cc.doserverless.co/api/v1/web/fn-9c0cb262-5a87-4b3f-affc-e4f730ee927b/site/contact" class="space-y-6">
       <div>
         <label class="block text-sm font-semibold text-[var(--color-text-medium)] dark:text-gray-400 mb-2">Email Address *</label>
         <input type="email" name="email" placeholder="Your email address..." required
@@ -32,6 +32,10 @@ import PageLayout from '../layouts/PageLayout.astro'
 
       <div class="cf-turnstile" data-sitekey="0x4AAAAAAC10ZE1shD-ft_Eh"></div>
 
+      <p id="contact-error" role="alert" hidden>
+        The spam check hasn't finished, so your message wasn't sent. Wait a moment and try again. If it keeps failing, reload the page or email me at the address below.
+      </p>
+
       <div>
         <button type="submit"
           class="px-8 py-3 bg-[var(--color-accent)] text-white font-semibold rounded-md hover:opacity-90 transition-opacity cursor-pointer">
@@ -39,8 +43,61 @@ import PageLayout from '../layouts/PageLayout.astro'
         </button>
       </div>
     </form>
-    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
   </div>
 
   <p>I generally reply to emails in a day or two. You can also email me directly at <code>wade AT wademinter DOT com</code>.</p>
 </PageLayout>
+
+<script>
+  // Turnstile only scans for widgets when its script first runs, which misses pages reached
+  // through ClientRouter navigation. Render it explicitly each time this page appears.
+  interface Turnstile {
+    render(container: HTMLElement, options: { sitekey: string }): string | undefined
+    remove(widgetId: string): void
+  }
+
+  let turnstileApi: Promise<Turnstile> | undefined
+  let widgetId: string | undefined
+
+  function loadTurnstile() {
+    turnstileApi ??= new Promise<Turnstile>((resolve, reject) => {
+      const script = document.createElement('script')
+      script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit'
+      script.onload = () => resolve((window as unknown as { turnstile: Turnstile }).turnstile)
+      script.onerror = () => {
+        turnstileApi = undefined
+        reject(new Error('Turnstile failed to load'))
+      }
+      document.head.append(script)
+    })
+    return turnstileApi
+  }
+
+  document.addEventListener('astro:page-load', async () => {
+    const form = document.querySelector<HTMLFormElement>('#contact-form')
+    const container = form?.querySelector<HTMLElement>('.cf-turnstile')
+    const error = form?.querySelector<HTMLElement>('#contact-error')
+    if (!form || !container || !error) return
+
+    form.addEventListener('submit', event => {
+      const verified = Boolean(new FormData(form).get('cf-turnstile-response'))
+      error.hidden = verified
+      if (!verified) event.preventDefault()
+    })
+
+    try {
+      const turnstile = await loadTurnstile()
+      // The visitor may have moved on while the script was loading.
+      if (container.isConnected) widgetId = turnstile.render(container, { sitekey: container.dataset.sitekey! })
+    } catch (err) {
+      console.error(err)
+    }
+  })
+
+  document.addEventListener('astro:before-swap', async () => {
+    if (!widgetId || !turnstileApi) return
+    const id = widgetId
+    widgetId = undefined
+    ;(await turnstileApi).remove(id)
+  })
+</script>

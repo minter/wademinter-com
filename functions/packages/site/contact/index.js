@@ -13,6 +13,14 @@ function redirect(url) {
   };
 }
 
+function verificationFailed() {
+  return {
+    statusCode: 403,
+    headers: { "content-type": "text/html" },
+    body: "<html><body><h1>Verification failed</h1><p>Your message was not sent. Please go back, reload the page, and try again.</p><p><a href='https://wademinter.com/contact'>Go back</a></p></body></html>",
+  };
+}
+
 async function main(args) {
   // Honeypot check — if this field has a value, it's a bot
   if (args._gotcha) {
@@ -21,28 +29,24 @@ async function main(args) {
 
   // Turnstile verification
   const turnstileToken = args["cf-turnstile-response"];
-  if (turnstileToken) {
-    const turnstileSecret =
-      process.env.TURNSTILE_SECRET_KEY || args.TURNSTILE_SECRET_KEY;
-    const verifyRes = await fetch(
-      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-      {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: `secret=${encodeURIComponent(turnstileSecret)}&response=${encodeURIComponent(turnstileToken)}`,
-      }
-    );
-    const result = await verifyRes.json();
-    if (!result.success) {
-      return {
-        statusCode: 403,
-        headers: { "content-type": "text/html" },
-        body: "<html><body><h1>Verification failed</h1><p>Please go back and try again.</p><p><a href='https://wademinter.com/contact'>Go back</a></p></body></html>",
-      };
+  if (!turnstileToken) {
+    // Usually a bot, but also a real visitor whose widget never loaded, so say so.
+    return verificationFailed();
+  }
+
+  const turnstileSecret =
+    process.env.TURNSTILE_SECRET_KEY || args.TURNSTILE_SECRET_KEY;
+  const verifyRes = await fetch(
+    "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: `secret=${encodeURIComponent(turnstileSecret)}&response=${encodeURIComponent(turnstileToken)}`,
     }
-  } else {
-    // No Turnstile token — likely a bot posting directly
-    return redirect(REDIRECT_URL);
+  );
+  const result = await verifyRes.json();
+  if (!result.success) {
+    return verificationFailed();
   }
 
   const { name, email, message } = args;
